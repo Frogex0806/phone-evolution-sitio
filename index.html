@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Evolution: softphone gratis para Windows con VozAPI</title>
+<meta name="description" content="Llama, contesta, transfiere y graba llamadas desde tu computadora con tu extensión SIP. Gratis con telefonía VozAPI; con otro proveedor, 5 USD por usuario al mes.">
+<link rel="canonical" href="https://phone-evolution.com/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#03497F">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="img/icono.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="img/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Phone Evolution">
+<meta property="og:url" content="https://phone-evolution.com/">
+<meta property="og:title" content="Phone Evolution: el softphone para llamar desde tu computadora">
+<meta property="og:description" content="Contesta, transfiere y graba llamadas con tu extensión. Gratis con telefonía VozAPI; con otro proveedor, 5 USD por usuario al mes.">
+<meta property="og:image" content="https://phone-evolution.com/capturas/1-principal.png">
+<meta property="og:image:width" content="2360">
+<meta property="og:image:height" content="1520">
+<meta property="og:image:alt" content="Pantalla principal de Phone Evolution en Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://phone-evolution.com/#empresa",
+      "name": "Evolution Tech",
+      "legalName": "ASL EVOTECH S. de R.L. de C.V.",
+      "url": "https://phone-evolution.com/",
+      "logo": "https://phone-evolution.com/img/icono.png"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Phone Evolution",
+      "description": "Softphone para Windows: llama, contesta, transfiere, haz conferencias y graba llamadas con tu extensión SIP.",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://phone-evolution.com/",
+      "downloadUrl": "https://phone-evolution.com/descargar/",
+      "image": "https://phone-evolution.com/capturas/1-principal.png",
+      "screenshot": [
+        "https://phone-evolution.com/capturas/1-principal.png",
+        "https://phone-evolution.com/capturas/2-entrante.png",
+        "https://phone-evolution.com/capturas/3-en-llamada.png",
+        "https://phone-evolution.com/capturas/4-transferir.png",
+        "https://phone-evolution.com/capturas/5-contactos.png",
+        "https://phone-evolution.com/capturas/6-chat.png"
+      ],
+      "inLanguage": "es-MX",
+      "publisher": { "@id": "https://phone-evolution.com/#empresa" },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Con telefonía VozAPI",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Gratis para todos los usuarios con telefonía VozAPI."
+        },
+        {
+          "@type": "Offer",
+          "name": "Con tu proveedor SIP",
+          "price": "5.00",
+          "priceCurrency": "USD",
+          "description": "5 USD por usuario al mes con cualquier otro proveedor o central SIP.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "unitText": "usuario al mes",
+            "billingDuration": "P1M"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué es un softphone?", "acceptedAnswer": { "@type": "Answer", "text": "Es un programa que hace lo mismo que un teléfono de oficina, pero en tu computadora. Usas tu extensión de siempre con audífonos y micrófono." } },
+        { "@type": "Question", "name": "¿De verdad es gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, si tu telefonía es VozAPI: no pagas licencia por ningún usuario. Si usas otro proveedor, cuesta 5 USD por usuario al mes." } },
+        { "@type": "Question", "name": "¿Funciona con mi central o mi proveedor actual?", "acceptedAnswer": { "@type": "Answer", "text": "Si tu central o proveedor te da extensiones SIP (usuario, contraseña y servidor), sí. Funciona con FreePBX, Asterisk, Issabel y la mayoría de proveedores SIP." } },
+        { "@type": "Question", "name": "¿Qué necesito para usarlo?", "acceptedAnswer": { "@type": "Answer", "text": "Una computadora con Windows 10 u 11, internet, audífonos con micrófono y tu extensión." } },
+        { "@type": "Question", "name": "¿Hay versión para celular?", "acceptedAnswer": { "@type": "Answer", "text": "La versión para Android viene muy pronto, y después la de iPhone." } },
+        { "@type": "Question", "name": "¿Puedo grabar mis llamadas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Al empezar a grabar, la app te recuerda avisar a la otra persona. Las grabaciones se guardan solo en tu computadora." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Página única: franja azul con la app real, la decisión de precio (VozAPI gratis o tu proveedor),
+   cómo empezar, cada función con su captura, compatibilidad, preguntas y descarga. */
+:root{
+  --tinta:#14213A; --texto:#3A4763; --suave:#6B7690;
+  --fondo:#FFFFFF; --fondo2:#F2F5FD; --linea:#DCE3F4;
+  --azul:#4A73FA; --call:#0778C6; --marino:#03497F; --verde:#1D9E75;
+  --heroA:#03497F; --heroB:#0778C6;
+  --tarjeta:#FFFFFF; --sombra:0 18px 40px -18px rgba(3,73,127,.35);
+  --titulos:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cuerpo:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --tinta:#EEF2FC; --texto:#C3CCE0; --suave:#8F9AB4;
+  --fondo:#0E1627; --fondo2:#14203A; --linea:#243457;
+  --azul:#7C9BFF; --call:#3FA2E6; --marino:#9CC3F0; --verde:#34C08F;
+  --heroA:#071B33; --heroB:#0A3A66;
+  --tarjeta:#17233D; --sombra:0 18px 40px -18px rgba(0,0,0,.6); color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 16px/1.6 var(--cuerpo);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--titulos);color:var(--tinta);text-wrap:balance;margin:0}
+h2{font-weight:900;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15}
+h3{font-weight:700;font-size:1.1rem}
+p{margin:0}
+a{color:var(--call)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+.envoltura{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.seccion{padding-block:72px}
+.eti{font:700 .75rem/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--call)}
+.cabeza{display:grid;gap:12px;max-width:62ch;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:500 1rem/1 var(--cuerpo);text-decoration:none;border:0;cursor:pointer}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-claro{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-borde{background:transparent;color:var(--call);border:1.5px solid var(--call)}
+.pronto{display:inline-flex;align-items:center;padding:12px 18px;border-radius:999px;background:var(--fondo2);color:var(--suave);font-weight:500;border:1px dashed var(--linea)}
+
+/* Barra */
+.barra{position:sticky;top:0;z-index:5;background:var(--heroA);padding-top:env(safe-area-inset-top,0px)}
+.barra .envoltura{display:flex;align-items:center;gap:24px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 1.05rem var(--titulos)}
+.marca img{width:26px;height:27px}
+.menu{display:flex;gap:22px;margin-left:auto}
+.menu a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;font-size:.95rem}
+.menu a:hover{color:#fff}
+.barra .btn{padding:10px 18px;font-size:.9rem}
+@media (max-width:760px){.menu{display:none}.barra .btn{margin-left:auto}}
+
+/* Portada */
+.portada{background:linear-gradient(135deg,var(--heroA),var(--heroB));color:#fff;padding-block:64px 80px}
+.portada .envoltura{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+@media (max-width:860px){.portada .envoltura{grid-template-columns:1fr}}
+.portada h1{color:#fff;font-weight:900;font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.05;letter-spacing:-.01em}
+.portada .bajada{font-size:1.15rem;color:rgba(255,255,255,.88);max-width:52ch;margin-top:20px}
+.portada .bajada b{color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.dato{margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.72)}
+
+/* Capturas reales en una ventana */
+.ventana{margin:0;background:#0E1627;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);min-width:0}
+.ventana-barra{display:flex;gap:6px;padding:9px 12px;background:#1B2742}
+.ventana-barra span{width:10px;height:10px;border-radius:50%;background:#3A4763}
+.ventana img{display:block;width:100%;height:auto}
+
+/* Precios */
+.precios{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){.precios{grid-template-columns:1fr}}
+.plan{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:30px;display:grid;gap:18px;align-content:start}
+.plan.destacado{border:2px solid var(--verde);box-shadow:var(--sombra)}
+.plan .chip{justify-self:start;font:700 .72rem/1 var(--cuerpo);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--verde) 16%,transparent);color:var(--verde)}
+.plan .chip.azul{background:color-mix(in srgb,var(--azul) 16%,transparent);color:var(--azul)}
+.cifra{display:flex;align-items:baseline;gap:8px;font-family:var(--titulos);color:var(--tinta)}
+.cifra b{font-weight:900;font-size:2.8rem;line-height:1}
+.cifra span{font-size:.95rem;color:var(--suave);font-family:var(--cuerpo)}
+.plan .acciones{margin-top:4px}
+.nota{margin-top:20px;font-size:.9rem;color:var(--suave)}
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lista li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.lista li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+
+/* Pasos */
+.franja{background:var(--fondo2)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:paso}
+@media (max-width:760px){.pasos{grid-template-columns:1fr}}
+.paso{display:grid;gap:10px;align-content:start}
+.paso::before{counter-increment:paso;content:counter(paso);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:#fff;font:900 1.1rem var(--titulos)}
+
+/* Funcionalidades: cada función con su pantalla real, alternando lados */
+.filas{display:grid;gap:80px}
+.fila{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+.fila.inv{grid-template-columns:.7fr 1.3fr}
+.fila.inv .ventana{order:2}
+@media (max-width:860px){.fila,.fila.inv{grid-template-columns:1fr;gap:24px}.fila.inv .ventana{order:0}}
+.fila .ventana{box-shadow:var(--sombra);border-color:var(--linea)}
+.fila .texto{display:grid;gap:14px;min-width:0}
+.fila h3{font-weight:900;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.2}
+.extras{margin-top:88px;display:grid;gap:24px}
+.extras>h3{font-weight:900;font-size:1.3rem}
+.funciones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px}
+@media (max-width:860px){.funciones{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.funciones{grid-template-columns:1fr}}
+.funcion{display:grid;gap:6px;padding-top:16px;border-top:2px solid var(--linea)}
+.funcion h4{margin:0;font:700 1rem var(--titulos);color:var(--tinta)}
+.funcion p{font-size:.95rem}
+
+/* Compatibilidad */
+.compat{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.compat li{padding:9px 16px;border-radius:999px;background:var(--tarjeta);border:1px solid var(--linea);font-weight:500;color:var(--tinta)}
+
+/* Preguntas */
+.preguntas{display:grid;gap:10px;max-width:780px}
+details{background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:16px 20px}
+summary{cursor:pointer;font:700 1rem var(--titulos);color:var(--tinta)}
+details p{margin-top:10px}
+
+/* Descarga final */
+.final{background:linear-gradient(135deg,var(--heroA),var(--heroB));color:#fff}
+.final .envoltura{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media (max-width:760px){.final .envoltura{grid-template-columns:1fr}}
+.final h2{color:#fff}
+.final p{color:rgba(255,255,255,.85);margin-top:8px}
+.pie{padding-block:32px;font-size:.88rem;color:var(--suave)}
+.pie .envoltura{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio"><img src="img/simbolo-claro.svg" alt="" width="26" height="27">Phone Evolution</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#precios">Precios</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#funciones">Funcionalidades</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-verde" href="descargar/">Descargar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <h1>El softphone para llamar desde tu computadora</h1>
+        <p class="bajada">Phone Evolution convierte tu PC en el teléfono de la oficina: contesta, transfiere y graba llamadas con tu extensión. <b>Gratis si tu telefonía es VozAPI.</b> Con cualquier otro proveedor, 5&nbsp;USD por usuario al mes.</p>
+        <div class="acciones">
+          <a class="btn btn-verde" href="descargar/">Descargar gratis para Windows</a>
+          <a class="btn btn-claro" href="#precios">Ver precios</a>
+        </div>
+        <p class="dato">Windows 10 y 11 · Android muy pronto</p>
+      </div>
+      <figure class="ventana">
+        <div class="ventana-barra"><span></span><span></span><span></span></div>
+        <img src="capturas/1-principal.png" width="2360" height="1520" fetchpriority="high" alt="Phone Evolution en Windows: contactos con quién está disponible, teclado para marcar y llamadas recientes">
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion" id="precios">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Precios</span>
+        <h2>Gratis con VozAPI. Con tu proveedor, 5 USD al mes por usuario</h2>
+        <p>La app es la misma en los dos casos. Solo cambia quién te da la línea telefónica.</p>
+      </div>
+      <div class="precios">
+        <article class="plan destacado">
+          <span class="chip">Con telefonía VozAPI</span>
+          <div class="cifra"><b>Gratis</b><span>para todos tus usuarios</span></div>
+          <ul class="lista">
+            <li>Descarga e instala sin pagar licencia.</li>
+            <li>Tu extensión de VozAPI se configura en un minuto.</li>
+            <li>Todas las funciones incluidas: grabar, transferir, conferencia, buzón y chat.</li>
+          </ul>
+          <div class="acciones">
+            <a class="btn btn-verde" href="descargar/">Descargar gratis</a>
+            <a class="btn btn-borde" href="https://vozapi.com">Contratar VozAPI</a>
+          </div>
+        </article>
+        <article class="plan">
+          <span class="chip azul">Con tu proveedor</span>
+          <div class="cifra"><b>5 USD</b><span>por usuario al mes</span></div>
+          <ul class="lista">
+            <li>Conecta la central o el proveedor SIP que ya tienes.</li>
+            <li>Pagas solo los usuarios que usan la app. Cancelas cuando quieras.</li>
+            <li>Las mismas funciones que con VozAPI.</li>
+          </ul>
+          <div class="acciones">
+            <span class="pronto">Muy pronto: compra de licencias en línea</span>
+          </div>
+        </article>
+      </div>
+      <p class="nota">Precios en dólares estadounidenses. El cobro será automático con tarjeta cada mes.</p>
+    </div>
+  </section>
+
+  <section class="seccion franja" id="empezar">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Cómo empezar</span>
+        <h2>Llamando en 3 pasos</h2>
+      </div>
+      <div class="pasos">
+        <div class="paso"><h3>Descarga e instala</h3><p>Baja el instalador para Windows y ábrelo. Tarda menos de un minuto.</p></div>
+        <div class="paso"><h3>Pon tu extensión</h3><p>Escribe tu usuario, contraseña y servidor, o pega el código que te dio tu administrador. Con VozAPI ya viene todo listo.</p></div>
+        <div class="paso"><h3>Llama y contesta</h3><p>Usa audífonos con micrófono. Las llamadas suenan aunque tengas la ventana cerrada.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="funciones">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Funcionalidades</span>
+        <h2>Todo lo que hace el teléfono de la oficina, en tu computadora</h2>
+        <p>Estas son pantallas reales de la app.</p>
+      </div>
+      <div class="filas">
+        <article class="fila">
+          <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/2-entrante.png" width="2360" height="1520" loading="lazy" alt="Llamada entrante de Laura Torres en Phone Evolution con los botones Rechazar y Contestar"></div>
+          <div class="texto"><h3>Contesta y ve quién te llama</h3><p>Aparece el nombre si está en tus contactos o en el directorio de la empresa. Suena aunque tengas la ventana cerrada.</p>
+            <ul class="lista"><li>Contesta o rechaza con un clic.</li><li>Contestar solo, para atender sin tocar nada.</li><li>No molestar cuando no puedes atender.</li></ul></div>
+        </article>
+        <article class="fila inv">
+          <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/3-en-llamada.png" width="2360" height="1520" loading="lazy" alt="Llamada en curso grabando, con aviso «Se escucha bien» y botones para silenciar, poner en espera, transferir y colgar"></div>
+          <div class="texto"><h3>Controla la llamada</h3><p>Todo a la mano mientras hablas.</p>
+            <ul class="lista"><li>Silencia, pon en espera y marca tonos.</li><li>Graba la llamada; se guarda en tu computadora.</li><li>Te avisa si la llamada se escucha bien o con cortes.</li></ul></div>
+        </article>
+        <article class="fila">
+          <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/4-transferir.png" width="2360" height="1520" loading="lazy" alt="Ventana para transferir la llamada a un compañero: pasarla directo o hablar primero"></div>
+          <div class="texto"><h3>Transfiere y haz conferencias</h3><p>Elige a quién pasarle la llamada. Los que están en verde pueden contestar en ese momento.</p>
+            <ul class="lista"><li>Pásala directo.</li><li>O habla primero con tu compañero y luego pásala.</li><li>Une dos llamadas en una conferencia.</li></ul></div>
+        </article>
+        <article class="fila inv">
+          <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/5-contactos.png" width="2360" height="1520" loading="lazy" alt="Contactos con compañeros disponibles en verde y en llamada en rojo"></div>
+          <div class="texto"><h3>Sabes quién está libre</h3><p>Tus compañeros salen en verde si están disponibles y en rojo si están en otra llamada.</p>
+            <ul class="lista"><li>Tus contactos y el directorio de la empresa juntos.</li><li>Favoritos para marcar con un clic.</li><li>Historial con las llamadas perdidas marcadas.</li></ul></div>
+        </article>
+        <article class="fila">
+          <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/6-chat.png" width="2360" height="1520" loading="lazy" alt="Chat entre extensiones con Carlos Méndez"></div>
+          <div class="texto"><h3>Chatea con tu equipo</h3><p>Mensajes entre extensiones sin salir de la app. Te avisa cuando alguien te escribe.</p></div>
+        </article>
+      </div>
+      <div class="extras">
+        <h3>Y además</h3>
+        <div class="funciones">
+          <div class="funcion"><h4>Buzón de voz</h4><p>Te avisa cuando tienes mensajes nuevos.</p></div>
+          <div class="funcion"><h4>Hasta 4 cuentas</h4><p>Varias líneas o empresas en la misma app.</p></div>
+          <div class="funcion"><h4>Se reconecta solo</h4><p>Si se cae el internet, vuelve a quedar lista sin que hagas nada.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion franja" id="compatibilidad">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Compatibilidad</span>
+        <h2>Funciona con tu central telefónica</h2>
+        <p>Phone Evolution habla SIP estándar (UDP, TCP y TLS), como un teléfono IP de escritorio.</p>
+      </div>
+      <ul class="compat"><li>VozAPI</li><li>FreePBX</li><li>Asterisk</li><li>Issabel</li><li>Call Evolution</li><li>Cualquier proveedor SIP</li></ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Preguntas frecuentes</span>
+        <h2>Lo que más nos preguntan</h2>
+      </div>
+      <div class="preguntas">
+        <details open><summary>¿Qué es un softphone?</summary><p>Es un programa que hace lo mismo que un teléfono de oficina, pero en tu computadora. Usas tu extensión de siempre con audífonos y micrófono.</p></details>
+        <details><summary>¿De verdad es gratis?</summary><p>Sí, si tu telefonía es VozAPI: no pagas licencia por ningún usuario. Si usas otro proveedor, cuesta 5 USD por usuario al mes.</p></details>
+        <details><summary>¿Funciona con mi central o mi proveedor actual?</summary><p>Si tu central o proveedor te da extensiones SIP (usuario, contraseña y servidor), sí. Funciona con FreePBX, Asterisk, Issabel y la mayoría de proveedores SIP.</p></details>
+        <details><summary>¿Qué necesito para usarlo?</summary><p>Una computadora con Windows 10 u 11, internet, audífonos con micrófono y tu extensión.</p></details>
+        <details><summary>¿Hay versión para celular?</summary><p>La versión para Android viene muy pronto, y después la de iPhone.</p></details>
+        <details><summary>¿Puedo grabar mis llamadas?</summary><p>Sí. Al empezar a grabar, la app te recuerda avisar a la otra persona. Las grabaciones se guardan solo en tu computadora.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion final" id="descargar">
+    <div class="envoltura">
+      <div>
+        <h2>Descarga Phone Evolution</h2>
+        <p>Para Windows 10 y 11. Gratis con VozAPI.</p>
+      </div>
+      <div class="acciones"><a class="btn btn-verde" href="descargar/">Descargar para Windows</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© 2026 Evolution Tech · ASL EVOTECH S. de R.L. de C.V.</span>
+    <a href="https://vozapi.com">Telefonía VozAPI</a>
+  </div>
+</footer>
+</body>
+</html>
