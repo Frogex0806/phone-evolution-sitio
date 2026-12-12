@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu bienvenida a Phone Evolution</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#03497F">
+<link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
+<style>
+/* Mismo estilo que gracias/ y comprar/, sin letras ni estilos de fuera: esta página lleva la liga de bienvenida */
+:root{--tinta:#14213A;--texto:#3A4763;--suave:#6B7690;--fondo:#F2F5FD;--tarjeta:#FFFFFF;--linea:#DCE3F4;--azul:#4A73FA;--call:#0778C6;--verde:#1D9E75;--rojo:#C0392B;--marino:#03497F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--tinta:#EEF2FC;--texto:#C3CCE0;--suave:#8F9AB4;--fondo:#0E1627;--tarjeta:#17233D;--linea:#243457;--azul:#7C9BFF;--call:#3FA2E6;--verde:#34C08F;--rojo:#F07070;--marino:#071B33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 16px/1.6 "Roboto",system-ui,sans-serif}
+a{color:var(--call)}
+h1{font:900 clamp(1.6rem,4vw,2.2rem)/1.15 "Montserrat",system-ui,sans-serif;color:var(--tinta);margin:0;text-wrap:balance}
+p{margin:0}
+.barra{background:var(--marino)}
+.barra div{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));height:60px;display:flex;align-items:center}
+.barra a{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:900 1rem "Montserrat",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:28px}
+.bloque{display:grid;gap:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:999px;border:1.5px solid var(--verde);background:var(--verde);color:#fff;font:500 1rem "Roboto",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn-borde{background:transparent;color:var(--call);border-color:var(--call)}
+.pasos{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pasos b{color:var(--tinta)}
+.suave{color:var(--suave)}
+.error{color:var(--rojo);font-weight:500}
+.error:empty{display:none}
+.fuera{position:fixed;left:-9999px;top:0;opacity:0}
+a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra"><div><a href="../"><img src="../img/simbolo-claro.svg" alt="" width="24" height="25">Phone Evolution</a></div></header>
+<main>
+  <div class="tarjeta">
+    <div class="bloque" id="con-liga" hidden>
+      <h1>Tu Phone Evolution está listo</h1>
+      <p>Quien administra Phone Evolution en tu empresa te dio de alta. Con esta liga entras con tu extensión sin escribir contraseñas.</p>
+      <div class="acciones">
+        <a class="btn" id="abrir" href="../descargar/">Abrir en Phone Evolution</a>
+        <a class="btn btn-borde" id="descargar" href="../descargar/">Descargar Phone Evolution</a>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <ul class="pasos">
+        <li><b>Ya la instalé:</b> toca «Abrir en Phone Evolution».</li>
+        <li><b>Todavía no la tengo:</b> toca «Descargar Phone Evolution». Copiamos tu liga y, cuando abras la app por primera vez, te pregunta si quieres entrar. Si no te pregunta, abre otra vez esta liga desde tu correo.</li>
+        <li><b>¿No se abre?</b> Abre Phone Evolution, toca «Tengo un código o QR» y pega esta liga.</li>
+      </ul>
+      <p class="error" id="iphone" hidden>Phone Evolution todavía no está para iPhone. Abre esta liga en tu computadora con Windows.</p>
+      <p class="suave">La liga sirve 30 días y es solo para ti: no la compartas. Si ya no sirve, pide a quien administra Phone Evolution en tu empresa que te la mande otra vez.</p>
+    </div>
+    <div class="bloque" id="sin-liga">
+      <h1>Tu bienvenida a Phone Evolution</h1>
+      <p>Esta página abre Phone Evolution con tu liga de bienvenida: la que te llega por correo («Tu Phone Evolution está listo») cuando quien administra Phone Evolution en tu empresa te da de alta.</p>
+      <p id="motivo">Para entrar con tu extensión, abre la liga desde ese correo.</p>
+      <noscript><p class="error">Para abrir tu liga, activa JavaScript en tu navegador. También puedes abrir Phone Evolution, tocar «Tengo un código o QR» y pegar la liga de tu correo.</p></noscript>
+      <p class="suave">Si no te llegó o ya no sirve, pide a quien administra Phone Evolution en tu empresa que te la mande otra vez desde el panel.</p>
+      <div class="acciones">
+        <a class="btn" href="../descargar/">Descargar Phone Evolution</a>
+        <a class="btn btn-borde" href="../">Conocer Phone Evolution</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+// La liga de bienvenida trae su clave después del «#» (#t=…): el navegador nunca la manda a ningún servidor.
+// Aquí solo se lee para abrir la app (phoneevolution://entrar?t=…) o para copiar la liga antes de descargar.
+const SITIO = 'https://phone-evolution.com';
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+const android = /Android/i.test(navigator.userAgent);
+const iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+// Copia el texto; si el navegador no deja usar el portapapeles moderno, con el método de antes
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch {}
+  const area = document.createElement('textarea');
+  area.value = texto; area.readOnly = true; area.className = 'fuera';
+  document.body.append(area); area.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  area.remove();
+  return ok;
+}
+
+if (/^[A-Za-z0-9_-]{20,200}$/.test(token)) {
+  const liga = `${SITIO}/entrar/#t=${token}`;
+  $('sin-liga').hidden = true; $('con-liga').hidden = false;
+  // En Android, intent:// abre la app y, si no está instalada, lleva a la descarga
+  $('abrir').href = android
+    ? `intent://entrar?t=${token}#Intent;scheme=phoneevolution;package=com.evolutiontech.phoneevolution;S.browser_fallback_url=https%3A%2F%2Fphone-evolution.com%2Fdescargar%2F;end`
+    : `phoneevolution://entrar?t=${token}`;
+  $('iphone').hidden = !iphone;
+  // Copia la liga para que la app la encuentre al abrirla por primera vez; si no se pudo, el segundo toque baja sin copiar
+  let directo = false;
+  $('descargar').addEventListener('click', async ev => {
+    if (directo) return;
+    ev.preventDefault();
+    if (await copiar(liga)) { location.href = $('descargar').href; return; }
+    directo = true;
+    $('error').textContent = 'No pudimos copiar tu liga. Toca otra vez «Descargar Phone Evolution» y, ya instalada la app, vuelve a abrir la liga de tu correo.';
+  });
+} else if (location.hash) {
+  $('motivo').textContent = 'Esta liga está incompleta. Ábrela otra vez desde tu correo; si la copiaste, revisa que esté completa.';
+}
+// Si pegan otra liga en esta misma pestaña, se vuelve a leer
+addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>

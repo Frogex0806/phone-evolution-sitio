@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar usuarios de Phone Evolution</title>
+<meta name="description" content="Compra usuarios de Phone Evolution para tu central, tu proveedor SIP o Vozpi: 5 USD por usuario al mes, con todas las funciones incluidas.">
+<link rel="canonical" href="https://phone-evolution.com/comprar/">
+<meta name="theme-color" content="#03497F">
+<link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--tinta:#14213A;--texto:#3A4763;--suave:#6B7690;--fondo:#F2F5FD;--tarjeta:#FFFFFF;--linea:#DCE3F4;--azul:#4A73FA;--call:#0778C6;--verde:#1D9E75;--rojo:#C0392B;--marino:#03497F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--tinta:#EEF2FC;--texto:#C3CCE0;--suave:#8F9AB4;--fondo:#0E1627;--tarjeta:#17233D;--linea:#243457;--azul:#7C9BFF;--call:#3FA2E6;--verde:#34C08F;--rojo:#F07070;--marino:#071B33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 16px/1.6 "Roboto",system-ui,sans-serif}
+a{color:var(--call)}
+h1,h2{font-family:"Montserrat",system-ui,sans-serif;color:var(--tinta);margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+h2{font-weight:700;font-size:1.1rem}
+.barra{background:var(--marino)}
+.barra div{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));height:60px;display:flex;align-items:center}
+.barra a{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:900 1rem "Montserrat",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 64px;display:grid;gap:28px}
+.rejilla{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+@media (max-width:820px){.rejilla{grid-template-columns:1fr}}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:28px;display:grid;gap:18px;min-width:0}
+.cantidad{display:flex;align-items:center;gap:12px}
+.cantidad button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linea);background:var(--tarjeta);color:var(--tinta);font:700 1.4rem/1 system-ui;cursor:pointer}
+.cantidad input{width:88px;height:48px;text-align:center;font:900 1.5rem "Montserrat",system-ui;color:var(--tinta);border:1.5px solid var(--linea);border-radius:12px;background:var(--tarjeta)}
+.total{display:flex;align-items:baseline;gap:8px;font-family:"Montserrat",system-ui;color:var(--tinta)}
+.total b{font-weight:900;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.total span{color:var(--suave);font-family:"Roboto",system-ui}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:15px 24px;border-radius:999px;border:0;background:var(--verde);color:#fff;font:500 1.05rem "Roboto",system-ui;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.error{color:var(--rojo);font-weight:500}
+.error:empty{display:none}
+.listo{color:var(--verde);font-weight:500}
+.listo:empty{display:none}
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lista li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.lista li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+small,.suave{color:var(--suave)}
+.portal{display:flex;flex-wrap:wrap;gap:10px}
+.portal input{flex:1 1 220px;min-width:0;height:46px;padding:0 14px;border:1.5px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--tinta);font:500 1rem "Roboto",system-ui;text-transform:uppercase}
+.btn-borde{background:transparent;color:var(--call);border:1.5px solid var(--call)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="barra"><div><a href="../"><img src="../img/simbolo-claro.svg" alt="" width="24" height="25">Phone Evolution</a></div></header>
+<main>
+  <div>
+    <h1>Compra tus usuarios</h1>
+    <p class="suave">5 USD por usuario al mes, con tu central, tu proveedor SIP o Vozpi. <a href="../#precios">Ver cómo funciona</a>.</p>
+  </div>
+  <div class="rejilla">
+    <section class="tarjeta" aria-labelledby="t-cuantas">
+      <h2 id="t-cuantas">¿Cuántos usuarios necesitas?</h2>
+      <p class="suave">Uno por cada persona que va a usar Phone Evolution con su extensión. Cada usuario lo usa en una computadora y un celular (Android muy pronto) sin pagar de más. Después subes o bajas la cantidad cuando quieras en el panel de Phone Evolution.</p>
+      <div class="cantidad">
+        <button type="button" id="menos" aria-label="Un usuario menos">−</button>
+        <input id="cantidad" type="number" inputmode="numeric" min="1" max="100" value="1" aria-label="Número de usuarios">
+        <button type="button" id="mas" aria-label="Un usuario más">+</button>
+      </div>
+      <div class="total"><b id="total">5 USD</b><span>al mes</span></div>
+      <button class="btn" type="button" id="pagar">Pagar con tarjeta</button>
+      <p class="error" id="error" role="alert"></p>
+      <small>El pago es con Stripe; se cobra automático cada mes y puedes cancelar cuando quieras. Al terminar te damos tu código de licencia y te llega al correo con cómo entrar al panel, donde das de alta a tus usuarios: a cada uno le llega su bienvenida.</small>
+    </section>
+    <section class="tarjeta" aria-labelledby="t-incluye">
+      <h2 id="t-incluye">Incluye todo</h2>
+      <ul class="lista">
+        <li>Llamar, contestar, poner en espera y marcar tonos.</li>
+        <li>Transferir directo o hablando primero, y conferencias.</li>
+        <li>Grabar llamadas en tu computadora.</li>
+        <li>Buzón de voz con aviso de mensajes nuevos.</li>
+        <li>Ver quién de tu equipo está libre u ocupado.</li>
+        <li>Chat entre extensiones.</li>
+        <li>Directorio de la empresa, contactos e historial.</li>
+        <li>Panel para dar de alta a tu equipo, uno por uno o con un archivo de Excel.</li>
+        <li>Cada quien entra con la liga de su correo de bienvenida, sin escribir contraseñas.</li>
+        <li>Funciona con FreePBX, Asterisk, Issabel y cualquier central SIP.</li>
+        <li>Actualizaciones incluidas.</li>
+      </ul>
+    </section>
+  </div>
+  <section class="tarjeta" aria-labelledby="t-ya">
+    <h2 id="t-ya">¿Ya tienes Phone Evolution?</h2>
+    <p class="suave">Escribe tu código de licencia y te mandamos al correo de la compra una liga para cambiar tu tarjeta, ver tus recibos o cancelar. Para subir o bajar la cantidad de usuarios, entra al panel de Phone Evolution, en Usuarios › Cambiar cantidad de usuarios.</p>
+    <div class="portal">
+      <input id="codigo" placeholder="PE-XXXX-XXXX-XXXX" autocomplete="off" aria-label="Código de licencia">
+      <button class="btn btn-borde" type="button" id="ir-portal">Mandarme la liga</button>
+    </div>
+    <p class="listo" id="listo-portal" role="status"></p>
+    <p class="error" id="error-portal" role="alert"></p>
+    <small>Si eres master, administrador o finanzas en el panel de Phone Evolution, también abres ahí el portal de pagos, en Usuarios: <a href="https://panel.phone-evolution.com/">panel.phone-evolution.com</a>.</small>
+  </section>
+</main>
+<script>
+const SERVIDOR = location.hostname === 'localhost' ? 'http://localhost:8090' : 'https://licencias.phone-evolution.com';
+const $ = id => document.getElementById(id);
+const leer = () => Math.min(100, Math.max(1, parseInt($('cantidad').value, 10) || 1));
+function pintar() { const n = leer(); $('cantidad').value = n; $('total').textContent = `${n * 5} USD`; }
+$('menos').onclick = () => { $('cantidad').value = leer() - 1; pintar(); };
+$('mas').onclick = () => { $('cantidad').value = leer() + 1; pintar(); };
+$('cantidad').addEventListener('change', pintar);
+$('cantidad').addEventListener('input', () => { const n = parseInt($('cantidad').value, 10); if (n >= 1 && n <= 100) $('total').textContent = `${n * 5} USD`; });
+
+async function llamar(ruta, cuerpo) {
+  let r;
+  try { r = await fetch(SERVIDOR + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+  catch { throw new Error('No pudimos conectar con el servidor de pagos. Revisa tu internet y vuelve a intentar.'); }
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(datos.error || 'No se pudo completar. Intenta de nuevo en unos minutos.');
+  return datos;
+}
+$('pagar').onclick = async () => {
+  pintar(); $('error').textContent = ''; $('pagar').disabled = true; $('pagar').textContent = 'Abriendo el pago…';
+  try { location.href = (await llamar('/comprar', { cantidad: leer() })).url; }
+  catch (e) { $('error').textContent = e.message; $('pagar').disabled = false; $('pagar').textContent = 'Pagar con tarjeta'; }
+};
+// La liga al portal de pagos llega al correo de la compra (el código solo no basta: lo conoce toda la empresa)
+$('ir-portal').onclick = async () => {
+  $('error-portal').textContent = ''; $('listo-portal').textContent = '';
+  $('ir-portal').disabled = true; $('ir-portal').textContent = 'Mandando…';
+  try { $('listo-portal').textContent = (await llamar('/portal', { codigo: $('codigo').value })).texto; }
+  catch (e) { $('error-portal').textContent = e.message; }
+  finally { $('ir-portal').disabled = false; $('ir-portal').textContent = 'Mandarme la liga'; }
+};
+// Si la liga del correo ya no sirvió, el servidor regresa aquí y dice por qué
+const PORTAL = {
+  vencida: 'Esa liga ya venció o no es válida (cada liga sirve 1 hora). Pide una nueva aquí con el código de tu empresa.',
+  espera: 'Fueron muchos intentos seguidos. Espera un minuto y abre otra vez la liga de tu correo.',
+  error: 'No pudimos abrir el portal de pagos en este momento. Abre otra vez la liga de tu correo en unos minutos.',
+};
+const motivo = new URLSearchParams(location.search).get('portal');
+if (motivo && Object.hasOwn(PORTAL, motivo)) $('error-portal').textContent = PORTAL[motivo];
+pintar();
+</script>
+</body>
+</html>

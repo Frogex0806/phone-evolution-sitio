@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descargar Phone Evolution para Windows</title>
-<meta name="description" content="Descarga Phone Evolution, el softphone para Windows 10 y 11. Gratis con telefonía VozAPI.">
+<meta name="description" content="Descarga Phone Evolution, el softphone para Windows 10 y 11: llama, contesta y transfiere con tu extensión desde tu computadora.">
 <link rel="canonical" href="https://phone-evolution.com/descargar/">
 <meta name="theme-color" content="#03497F">
 <link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
-<meta http-equiv="refresh" content="1; url=https://github.com/Frogex0806/phone-evolution-sitio/releases/latest/download/PhoneEvolution-Windows.exe">
+<noscript><meta http-equiv="refresh" content="1; url=https://github.com/Frogex0806/phone-evolution-sitio/releases/latest/download/PhoneEvolution-Windows.exe"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;500&display=swap">
@@ -23,20 +23,32 @@ a{color:var(--call)}
 .btn{justify-self:start;display:inline-flex;padding:14px 22px;border-radius:999px;background:var(--verde);color:#fff;text-decoration:none;font-weight:500}
 ol{margin:0;padding-left:20px;display:grid;gap:6px}
 small{color:var(--texto);opacity:.8}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <h1>Tu descarga empieza en un momento</h1>
+  <h1 id="titulo">Tu descarga empieza en un momento</h1>
+  <p id="celular" hidden><b>Estás en un celular.</b> Este instalador es para computadoras con Windows 10 u 11; la app para Android viene muy pronto. Mientras, descárgalo en tu computadora y abre ahí la liga de tu correo.</p>
   <p>Si no empieza sola, da clic aquí:</p>
-  <a class="btn" href="https://github.com/Frogex0806/phone-evolution-sitio/releases/latest/download/PhoneEvolution-Windows.exe">Descargar Phone Evolution para Windows</a>
+  <a class="btn" id="exe" href="https://github.com/Frogex0806/phone-evolution-sitio/releases/latest/download/PhoneEvolution-Windows.exe">Descargar Phone Evolution para Windows</a>
   <p><b>Para instalar:</b></p>
   <ol>
     <li>Abre el archivo que se descargó (PhoneEvolution-Windows.exe).</li>
     <li>Si Windows muestra «Windows protegió su PC», da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Sale porque la app es nueva; estamos terminando su firma digital.</li>
-    <li>Al abrir la app, pon tu extensión o pega el código que te dio tu administrador.</li>
+    <li>Al abrir la app, elige «Tengo un código o QR» y pega la liga de bienvenida que te llegó por correo. Si en tu bienvenida tocaste «Descargar Phone Evolution», la app ya trae tu liga y te pregunta si quieres entrar.</li>
   </ol>
+  <p>¿No te llegó la bienvenida? Pídela a quien administra Phone Evolution en tu empresa, o elige «Escribir los datos a mano» con los datos de tu extensión y el código de licencia de tu empresa.</p>
   <small>Para Windows 10 y 11. <a href="../">Regresar a Phone Evolution</a></small>
 </main>
+<script>
+// En la computadora la descarga empieza sola; en el celular no, porque el instalador es para Windows
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  document.getElementById('titulo').textContent = 'Phone Evolution para Windows';
+  document.getElementById('celular').hidden = false;
+} else {
+  setTimeout(() => { location.href = document.getElementById('exe').href; }, 1000);
+}
+</script>
 </body>
 </html>

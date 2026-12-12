@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracias por tu compra | Phone Evolution</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03497F">
+<link rel="icon" href="../img/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--tinta:#14213A;--texto:#3A4763;--suave:#6B7690;--fondo:#F2F5FD;--tarjeta:#FFFFFF;--linea:#DCE3F4;--azul:#4A73FA;--call:#0778C6;--verde:#1D9E75;--rojo:#C0392B;--marino:#03497F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--tinta:#EEF2FC;--texto:#C3CCE0;--suave:#8F9AB4;--fondo:#0E1627;--tarjeta:#17233D;--linea:#243457;--azul:#7C9BFF;--call:#3FA2E6;--verde:#34C08F;--rojo:#F07070;--marino:#071B33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 16px/1.6 "Roboto",system-ui,sans-serif}
+a{color:var(--call)}
+h1{font:900 clamp(1.6rem,4vw,2.2rem)/1.15 "Montserrat",system-ui,sans-serif;color:var(--tinta);margin:0}
+.barra{background:var(--marino)}
+.barra div{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));height:60px;display:flex;align-items:center}
+.barra a{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:900 1rem "Montserrat",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:28px;display:grid;gap:18px}
+.codigo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codigo code{font:900 clamp(1.2rem,4.5vw,1.7rem) "Montserrat",ui-monospace,monospace;letter-spacing:.06em;color:var(--tinta);background:var(--fondo);border:1.5px dashed var(--linea);border-radius:12px;padding:10px 16px;user-select:all}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:999px;border:0;background:var(--verde);color:#fff;font:500 1rem "Roboto",system-ui;cursor:pointer;text-decoration:none;justify-self:start}
+.btn-borde{background:transparent;color:var(--call);border:1.5px solid var(--call);padding:10px 16px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.acciones .btn-borde{padding:12.5px 20.5px}
+ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.suave{color:var(--suave)}
+.error{color:var(--rojo);font-weight:500}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra"><div><a href="../"><img src="../img/simbolo-claro.svg" alt="" width="24" height="25">Phone Evolution</a></div></header>
+<main>
+  <div class="tarjeta">
+    <div id="esperando">
+      <h1>Confirmando tu pago…</h1>
+      <p class="suave" id="texto-espera">Esto tarda unos segundos. No cierres esta página.</p>
+    </div>
+    <div id="listo" hidden>
+      <h1>¡Gracias! Este es tu código</h1>
+      <p class="suave" id="resumen"></p>
+      <div class="codigo"><code id="codigo"></code><button class="btn btn-borde" type="button" id="copiar">Copiar</button></div>
+      <p><b>Guárdalo:</b> es el código de licencia de tu empresa. <span id="correo"></span></p>
+      <p><b>Lo que sigue:</b></p>
+      <ol>
+        <li>Entra al panel de Phone Evolution con el correo de esta compra: te llega un código de 6 números para entrar.</li>
+        <li>En «Usuarios», da de alta a cada persona con su extensión, una por una o con un archivo de Excel.</li>
+        <li>A cada una le llega su correo de bienvenida: instala Phone Evolution, abre su liga y su extensión queda lista, sin escribir contraseñas.</li>
+      </ol>
+      <div class="acciones">
+        <a class="btn" href="https://panel.phone-evolution.com/">Entrar al panel</a>
+        <a class="btn btn-borde" href="../descargar/">Descargar Phone Evolution para Windows</a>
+      </div>
+      <p class="suave">Para subir o bajar la cantidad de usuarios, entra al panel, en Usuarios › Cambiar cantidad de usuarios. Para cambiar tu tarjeta, ver tus recibos o cancelar, entra a <a href="../comprar/">phone-evolution.com/comprar</a> con tu código: te mandamos una liga al correo de esta compra.</p>
+    </div>
+    <div id="fallo" hidden>
+      <h1>No pudimos confirmar tu compra</h1>
+      <p class="error" id="texto-fallo"></p>
+      <p class="suave">Si ya se hizo el cargo a tu tarjeta, no pagues otra vez: vuelve a abrir esta página en unos minutos o revisa el correo que te mandó Stripe.</p>
+    </div>
+  </div>
+</main>
+<script>
+const SERVIDOR = location.hostname === 'localhost' ? 'http://localhost:8090' : 'https://licencias.phone-evolution.com';
+const $ = id => document.getElementById(id);
+const sesion = new URLSearchParams(location.search).get('sesion') || '';
+function fallar(texto) { $('esperando').hidden = true; $('fallo').hidden = false; $('texto-fallo').textContent = texto; }
+async function revisar(intento = 0) {
+  if (!sesion) return fallar('Falta el número de compra en la dirección. Abre la liga que te dio Stripe al terminar de pagar.');
+  try {
+    const r = await fetch(`${SERVIDOR}/compra?sesion=${encodeURIComponent(sesion)}`);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return fallar(d.error || 'El servidor no respondió bien.');
+    if (!d.listo) {
+      if (intento > 40) return fallar('Tu pago está tardando en confirmarse.');
+      $('texto-espera').textContent = d.texto || 'Esto tarda unos segundos. No cierres esta página.';
+      return setTimeout(() => revisar(intento + 1), 2000);
+    }
+    $('esperando').hidden = true; $('listo').hidden = false;
+    $('codigo').textContent = d.codigo;
+    $('resumen').textContent = d.usuarios === 1
+      ? '1 usuario de Phone Evolution, listo para darlo de alta en el panel.'
+      : `${d.usuarios} usuarios de Phone Evolution, listos para darlos de alta en el panel.`;
+    if (d.porCorreo === 'mandado') $('correo').textContent = `También te lo mandamos a ${d.correo}, con cómo entrar al panel.`;
+    else if (d.porCorreo === 'pendiente') $('correo').textContent = `También te lo estamos mandando a ${d.correo}, con cómo entrar al panel.`;
+  } catch {
+    if (intento > 40) return fallar('No pudimos conectar con el servidor. Revisa tu internet.');
+    setTimeout(() => revisar(intento + 1), 3000);
+  }
+}
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText($('codigo').textContent); $('copiar').textContent = 'Copiado'; }
+  catch { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents($('codigo')); s.removeAllRanges(); s.addRange(rg); $('copiar').textContent = 'Selecciónalo y copia (Ctrl+C)'; }
+};
+revisar();
+</script>
+</body>
+</html>
