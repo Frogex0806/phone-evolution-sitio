@@ -74,6 +74,17 @@
       ]
     },
     {
+      "@type": "VideoObject",
+      "name": "Phone Evolution: el teléfono de tu oficina, en tu computadora",
+      "description": "En 44 segundos: contesta con un clic, transfiere, graba, busca en el directorio, chatea entre extensiones y llama desde tu CRM. La transcripción, el resumen y la secretaria de IA llegan muy pronto.",
+      "thumbnailUrl": "https://phone-evolution.com/video/portada.jpg",
+      "contentUrl": "https://phone-evolution.com/video/phone-evolution.mp4",
+      "uploadDate": "2026-12-27T22:00:00-06:00",
+      "duration": "PT44S",
+      "inLanguage": "es-MX",
+      "publisher": { "@id": "https://phone-evolution.com/#empresa" }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "¿Qué es un softphone?", "acceptedAnswer": { "@type": "Answer", "text": "Es un programa que hace lo mismo que un teléfono de oficina, pero en tu computadora. Usas tu extensión de siempre con audífonos y micrófono." } },
@@ -82,20 +93,23 @@
         { "@type": "Question", "name": "¿Funciona con mi central o mi proveedor actual?", "acceptedAnswer": { "@type": "Answer", "text": "Si tu central o proveedor te da extensiones SIP (usuario, contraseña y servidor), sí. Funciona con FreePBX, Asterisk, Issabel y la mayoría de proveedores SIP." } },
         { "@type": "Question", "name": "¿Qué necesito para usarlo?", "acceptedAnswer": { "@type": "Answer", "text": "Una computadora con Windows 10 u 11, internet, audífonos con micrófono y tu extensión." } },
         { "@type": "Question", "name": "¿Hay versión para celular?", "acceptedAnswer": { "@type": "Answer", "text": "La versión para Android viene muy pronto, y después la de iPhone." } },
-        { "@type": "Question", "name": "¿Puedo grabar mis llamadas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las grabaciones se guardan solo en tu computadora." } }
+        { "@type": "Question", "name": "¿Puedo grabar mis llamadas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las grabaciones se guardan solo en tu computadora." } },
+        { "@type": "Question", "name": "¿Puedo llamar desde mi CRM o desde una página web?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Donde el teléfono sea una liga, lo tocas y Phone Evolution se abre con el número puesto; tú tocas «Llamar». Si el teléfono es solo texto, lo copias y lo pegas en el teclado." } },
+        { "@type": "Question", "name": "¿Trae inteligencia artificial?", "acceptedAnswer": { "@type": "Answer", "text": "Muy pronto: la transcripción en vivo, el resumen al colgar y una secretaria que toma recados. Se contratan aparte, solo si los quieres; el teléfono funciona completo sin ellos." } },
+        { "@type": "Question", "name": "¿Cómo se actualiza?", "acceptedAnswer": { "@type": "Answer", "text": "La app te avisa cuando hay una versión nueva y se actualiza con un botón, con tus mismos datos. Nunca a media llamada." } }
       ]
     }
   ]
 }
 </script>
 <style>
-/* Página única: franja azul con la app real, el precio por usuario y cómo se da de alta a cada quien,
-   cómo empezar, cada función con su captura, compatibilidad, preguntas y descarga. */
+/* Página única: franja azul con la app real, el video, la descarga, el precio por usuario y cómo se da de alta a cada
+   quien, cómo empezar, cada función con su captura, lo que viene con IA, compatibilidad, preguntas y descarga. */
 :root{
   --tinta:#14213A; --texto:#3A4763; --suave:#6B7690;
   --fondo:#FFFFFF; --fondo2:#F2F5FD; --linea:#DCE3F4;
   --azul:#4A73FA; --call:#0778C6; --marino:#03497F; --verde:#1D9E75;
-  --heroA:#03497F; --heroB:#0778C6;
+  --heroA:#03497F; --heroB:#0778C6; --boton:#1D9E75;
   --tarjeta:#FFFFFF; --sombra:0 18px 40px -18px rgba(3,73,127,.35);
   --titulos:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
   --cuerpo:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -137,7 +151,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offs
 .menu a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;font-size:.95rem}
 .menu a:hover{color:#fff}
 .barra .btn{padding:10px 18px;font-size:.9rem}
-@media (max-width:760px){.menu{display:none}.barra .btn{margin-left:auto}}
+@media (max-width:860px){.menu{display:none}.barra .btn{margin-left:auto}}
 
 /* Portada */
 .portada{background:linear-gradient(135deg,var(--heroA),var(--heroB));color:#fff;padding-block:64px 80px}
@@ -148,12 +162,34 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offs
 .portada .bajada b{color:#fff}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .dato{margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.72)}
+.dato a{color:#fff;font-weight:500}
 
 /* Capturas reales en una ventana */
 .ventana{margin:0;background:#0E1627;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);min-width:0}
 .ventana-barra{display:flex;gap:6px;padding:9px 12px;background:#1B2742}
 .ventana-barra span{width:10px;height:10px;border-radius:50%;background:#3A4763}
 .ventana img{display:block;width:100%;height:auto}
+
+/* Video: se ve la portada y el video se baja hasta que lo tocas; en el celular, el vertical */
+.video{margin:0 auto;max-width:960px;display:grid;gap:14px}
+.video-marco{position:relative;display:block;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#071B33;box-shadow:var(--sombra)}
+.video-marco img,.video-marco video{display:block;width:100%;height:100%;object-fit:cover}
+.video-marco video{object-fit:contain}
+@media (max-width:700px){.video-marco{aspect-ratio:4/5}}
+.ver{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,27,51,.1);transition:background .2s}
+.video-marco:hover .ver{background:transparent}
+.ver span{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--boton);color:#fff;font:500 1.05rem/1 var(--cuerpo);box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.video figcaption{font-size:.92rem;color:var(--suave);text-align:center;text-wrap:balance}
+.video-error{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;color:#fff}
+.video-error a{color:#9CC3F0}
+
+/* Descarga: para qué equipos */
+.equipos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+@media (max-width:860px){.equipos{grid-template-columns:1fr}}
+.equipo{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:26px;display:grid;gap:12px;align-content:start;justify-items:start}
+.equipo.listo{border:2px solid var(--verde);box-shadow:var(--sombra)}
+.equipo svg{color:var(--call)}
+.equipo small{color:var(--suave);font-size:.88rem}
 
 /* Precios */
 .precios{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -192,9 +228,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--azul);outline-offs
 .funciones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px}
 @media (max-width:860px){.funciones{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.funciones{grid-template-columns:1fr}}
-.funcion{display:grid;gap:6px;padding-top:16px;border-top:2px solid var(--linea)}
+.funcion{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:2px solid var(--linea)}
+.funcion svg{color:var(--call);margin-bottom:4px}
 .funcion h4{margin:0;font:700 1rem var(--titulos);color:var(--tinta)}
 .funcion p{font-size:.95rem}
+
+/* Lo que viene: IA */
+.ia{background:linear-gradient(135deg,#071B33,#0A3A66);color:rgba(255,255,255,.86)}
+.ia h2,.ia h3{color:#fff}
+.ia .eti{color:#9CC3F0}
+.ia .cabeza{margin-bottom:28px}
+.muy-pronto{justify-self:start;font:700 .78rem/1 var(--cuerpo);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:#fff;color:#03497F}
+.ias{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:860px){.ias{grid-template-columns:1fr}}
+.ias article{display:grid;gap:12px;align-content:start;min-width:0}
+.ias img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16)}
+.ia .nota{color:rgba(255,255,255,.72)}
 
 /* Compatibilidad */
 .compat{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
@@ -222,6 +271,7 @@ details p{margin-top:10px}
   <div class="envoltura">
     <a class="marca" href="#inicio"><img src="img/simbolo-claro.svg" alt="" width="26" height="27">Phone Evolution</a>
     <nav class="menu" aria-label="Secciones">
+      <a href="#video">Video</a>
       <a href="#precios">Precios</a>
       <a href="#empezar">Cómo empezar</a>
       <a href="#funciones">Funcionalidades</a>
@@ -239,14 +289,63 @@ details p{margin-top:10px}
         <p class="bajada">Phone Evolution convierte tu PC en el teléfono de la oficina: contesta, transfiere y graba llamadas con tu extensión. <b>5&nbsp;USD por usuario al mes</b>, con todas las funciones incluidas.</p>
         <div class="acciones">
           <a class="btn btn-verde" href="descargar/">Descargar para Windows</a>
-          <a class="btn btn-claro" href="#precios">Ver precios</a>
+          <a class="btn btn-claro" href="#video">Ver el video</a>
         </div>
-        <p class="dato">Windows 10 y 11 · Android muy pronto</p>
+        <p class="dato">Windows 10 y 11 · Android muy pronto · <a href="#precios">Ver precios</a></p>
       </div>
       <figure class="ventana">
         <div class="ventana-barra"><span></span><span></span><span></span></div>
         <img src="capturas/1-principal.png" width="2360" height="1520" fetchpriority="high" alt="Phone Evolution en Windows: contactos con quién está disponible, teclado para marcar y llamadas recientes">
       </figure>
+    </div>
+  </section>
+
+  <section class="seccion" id="video">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Video</span>
+        <h2>Míralo en 44 segundos</h2>
+      </div>
+      <figure class="video">
+        <a class="video-marco" id="ver-video" href="video/phone-evolution.mp4" data-celular="video/phone-evolution-celular.mp4" data-subtitulos="video/subtitulos.vtt">
+          <picture>
+            <source media="(max-width:700px)" srcset="video/portada-celular.jpg" width="1080" height="1350">
+            <img src="video/portada.jpg" width="1600" height="900" loading="lazy" alt="Video de Phone Evolution: el teléfono de tu oficina, en tu computadora">
+          </picture>
+          <span class="ver"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Ver el video</span></span>
+        </a>
+        <figcaption>Pantallas reales de la app con datos de ejemplo. La transcripción, el resumen y la secretaria de IA que salen en el video llegan muy pronto.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion franja" id="descarga">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="eti">Descarga</span>
+        <h2>Bájala en tu computadora</h2>
+      </div>
+      <div class="equipos">
+        <article class="equipo listo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <h3>Windows</h3>
+          <p>Para Windows 10 y 11. Cuando hay una versión nueva, la app te avisa y se actualiza con un botón.</p>
+          <a class="btn btn-verde" href="descargar/">Descargar para Windows</a>
+          <small id="version" hidden></small>
+        </article>
+        <article class="equipo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <h3>Android</h3>
+          <p>Tu misma extensión en el celular, sin pagar de más.</p>
+          <span class="pronto">Muy pronto</span>
+        </article>
+        <article class="equipo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>
+          <h3>iPhone</h3>
+          <p>Viene después de la de Android.</p>
+          <span class="pronto">Más adelante</span>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -264,7 +363,7 @@ details p{margin-top:10px}
           <ul class="lista">
             <li>Pagas por cada usuario que das de alta, no por computadora.</li>
             <li>Cada usuario lo usa en una computadora y en un celular (Android muy pronto) sin pagar de más.</li>
-            <li>Todas las funciones incluidas: grabar, transferir, conferencia, buzón y chat.</li>
+            <li>Todas las funciones del teléfono incluidas: grabar, transferir, conferencia, buzón, chat y llamar con un clic.</li>
             <li>Cancelas cuando quieras.</li>
           </ul>
           <div class="acciones">
@@ -278,10 +377,14 @@ details p{margin-top:10px}
             <li>Da de alta a cada persona con su extensión, una por una o con un archivo de Excel.</li>
             <li>A cada quien le llega su bienvenida por correo: abre su liga y su extensión queda lista, sin escribir contraseñas.</li>
             <li>Si alguien se va, lo quitas y bajas la cantidad para el siguiente cobro.</li>
+            <li>«Mi equipo»: los jefes ven cuántas llamadas hizo y contestó cada extensión, y a qué clientes falta regresarles la llamada. Se guardan los datos de la llamada, nunca el audio.</li>
           </ul>
+          <div class="acciones">
+            <span class="pronto">Muy pronto, junto con la compra en línea</span>
+          </div>
         </article>
       </div>
-      <p class="nota">Precios en dólares estadounidenses. El cobro será automático con tarjeta cada mes.</p>
+      <p class="nota">Precios en dólares estadounidenses. El cobro será automático con tarjeta cada mes. La inteligencia artificial, cuando salga, se contrata aparte y solo si la quieres.</p>
     </div>
   </section>
 
@@ -304,7 +407,7 @@ details p{margin-top:10px}
       <div class="cabeza">
         <span class="eti">Funcionalidades</span>
         <h2>Todo lo que hace el teléfono de la oficina, en tu computadora</h2>
-        <p>Estas son pantallas reales de la app.</p>
+        <p>Estas son pantallas reales de la app, con datos de ejemplo.</p>
       </div>
       <div class="filas">
         <article class="fila">
@@ -315,7 +418,7 @@ details p{margin-top:10px}
         <article class="fila inv">
           <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/3-en-llamada.png" width="2360" height="1520" loading="lazy" alt="Llamada en curso grabando, con aviso «Se escucha bien» y botones para silenciar, poner en espera, transferir y colgar"></div>
           <div class="texto"><h3>Controla la llamada</h3><p>Todo a la mano mientras hablas.</p>
-            <ul class="lista"><li>Silencia, pon en espera y marca tonos.</li><li>Graba la llamada; se guarda en tu computadora.</li><li>Te avisa si la llamada se escucha bien o con cortes.</li></ul></div>
+            <ul class="lista"><li>Silencia, pon en espera y marca tonos.</li><li>Atiende dos llamadas a la vez y cambia entre ellas.</li><li>Graba la llamada; se guarda en tu computadora.</li><li>Te avisa si la llamada se escucha bien o con cortes.</li></ul></div>
         </article>
         <article class="fila">
           <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/4-transferir.png" width="2360" height="1520" loading="lazy" alt="Ventana para transferir la llamada a un compañero: pasarla directo o hablar primero"></div>
@@ -331,14 +434,40 @@ details p{margin-top:10px}
           <div class="ventana"><div class="ventana-barra"><span></span><span></span><span></span></div><img src="capturas/6-chat.png" width="2360" height="1520" loading="lazy" alt="Chat entre extensiones con Carlos Méndez"></div>
           <div class="texto"><h3>Chatea con tu equipo</h3><p>Mensajes entre extensiones sin salir de la app. Te avisa cuando alguien te escribe.</p></div>
         </article>
+        <article class="fila inv">
+          <div class="ventana"><img src="capturas/7-llamar-con-un-clic.jpg" width="1840" height="820" loading="lazy" alt="Ejemplo: al tocar el teléfono de Jorge Ramírez en un CRM, Phone Evolution se abre con el 5512345678 puesto y el botón Llamar"></div>
+          <div class="texto"><h3>Llama con un clic desde tu CRM</h3><p>Toca un teléfono en una página, un correo o tu CRM y Phone Evolution se abre con el número puesto.</p>
+            <ul class="lista"><li>Nunca marca sola: tú tocas «Llamar».</li><li>Y cuando un cliente te llama, «Ver en mi CRM» abre tu navegador con su teléfono ya buscado.</li></ul></div>
+        </article>
       </div>
       <div class="extras">
         <h3>Y además</h3>
         <div class="funciones">
-          <div class="funcion"><h4>Buzón de voz</h4><p>Te avisa cuando tienes mensajes nuevos.</p></div>
-          <div class="funcion"><h4>Entras con una liga</h4><p>Tu bienvenida llega por correo: abres la liga y listo. En el celular, escaneas su código QR.</p></div>
-          <div class="funcion"><h4>Se reconecta solo</h4><p>Si se cae el internet, vuelve a quedar lista sin que hagas nada.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><h4>Voz HD, sin eco ni ruido</h4><p>Quita el eco y el ruido de tu micrófono. La voz HD se usa cuando tu central o proveedor la acepta.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><h4>Busca y llama</h4><p>Escribe un nombre, una extensión o un número y toca Enter para llamar.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4>Historial ordenado</h4><p>Entrantes, salientes y perdidas por día. Busca por nombre, número o fecha.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="12" r="4"/><circle cx="17.5" cy="12" r="4"/><path d="M6.5 16h11"/></svg><h4>Buzón de voz</h4><p>Te avisa cuando tu central guarda un mensaje nuevo y lo escuchas con un clic.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><h4>Modo claro u oscuro</h4><p>Escoge el que te guste, o que siga al de tu Windows.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v5h-5"/></svg><h4>Siempre al día</h4><p>Te avisa cuando hay una versión nueva y se actualiza con un botón. Nunca a media llamada.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h4>Entras con una liga</h4><p>Tu bienvenida llega por correo: abres la liga y listo. En el celular, escaneas su código QR.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.8a9 9 0 0 1 12 0M9.3 16.3a4 4 0 0 1 5.4 0M12 20h.01"/></svg><h4>Se reconecta sola</h4><p>Si se cae el internet, vuelve a quedar lista sin que hagas nada.</p></div>
+          <div class="funcion"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><h4>Suena con la ventana cerrada</h4><p>Se queda junto al reloj y te avisa cuando entra una llamada.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion ia" id="ia">
+    <div class="envoltura">
+      <div class="cabeza">
+        <span class="muy-pronto">Muy pronto</span>
+        <h2>Inteligencia artificial en tus llamadas</h2>
+        <p>Se contrata aparte, solo si la quieres. El teléfono funciona completo sin ella.</p>
+      </div>
+      <div class="ias">
+        <article><img src="capturas/ia-transcripcion.jpg" width="812" height="609" loading="lazy" alt="Transcripción en vivo de una llamada de ejemplo, con lo que dice cada quien"><h3>Escribe la llamada en vivo</h3><p>Lees lo que dice cada quien mientras hablas, sin tomar notas.</p></article>
+        <article><img src="capturas/ia-resumen.jpg" width="1060" height="795" loading="lazy" alt="Resumen de una llamada de ejemplo con sus pendientes y cómo fue la conversación"><h3>Te deja el resumen al colgar</h3><p>Qué se habló, los pendientes y cómo fue la conversación.</p></article>
+        <article><img src="capturas/ia-recados.jpg" width="1060" height="795" loading="lazy" alt="Dos recados de ejemplo tomados por la secretaria de IA"><h3>Una secretaria que toma recados</h3><p>Si no puedes contestar, contesta por ti y te deja el recado para regresar la llamada. Con extensiones de Vozpi.</p></article>
       </div>
     </div>
   </section>
@@ -368,6 +497,9 @@ details p{margin-top:10px}
         <details><summary>¿Qué necesito para usarlo?</summary><p>Una computadora con Windows 10 u 11, internet, audífonos con micrófono y tu extensión.</p></details>
         <details><summary>¿Hay versión para celular?</summary><p>La versión para Android viene muy pronto, y después la de iPhone.</p></details>
         <details><summary>¿Puedo grabar mis llamadas?</summary><p>Sí. Las grabaciones se guardan solo en tu computadora.</p></details>
+        <details><summary>¿Puedo llamar desde mi CRM o desde una página web?</summary><p>Sí. Donde el teléfono sea una liga, lo tocas y Phone Evolution se abre con el número puesto; tú tocas «Llamar». Si el teléfono es solo texto, lo copias y lo pegas en el teclado.</p></details>
+        <details><summary>¿Trae inteligencia artificial?</summary><p>Muy pronto: la transcripción en vivo, el resumen al colgar y una secretaria que toma recados. Se contratan aparte, solo si los quieres; el teléfono funciona completo sin ellos.</p></details>
+        <details><summary>¿Cómo se actualiza?</summary><p>La app te avisa cuando hay una versión nueva y se actualiza con un botón, con tus mismos datos. Nunca a media llamada.</p></details>
       </div>
     </div>
   </section>
@@ -391,5 +523,40 @@ details p{margin-top:10px}
     <a href="https://vozpi.com">Telefonía Vozpi</a>
   </div>
 </footer>
+<script>
+// El video se baja hasta que lo tocas. Sin JavaScript, la portada abre el video directo.
+(() => {
+  const marco = document.getElementById('ver-video');
+  marco.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const celular = matchMedia('(max-width:700px)').matches;
+    const caja = document.createElement('div'); caja.className = 'video-marco';
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.preload = 'auto';
+    v.poster = marco.querySelector('img').currentSrc;
+    v.setAttribute('aria-label', 'Video de Phone Evolution');
+    const t = document.createElement('track');
+    t.kind = 'subtitles'; t.srclang = 'es-MX'; t.label = 'Español'; t.src = marco.dataset.subtitulos;
+    v.append(t);
+    v.addEventListener('error', () => {
+      caja.innerHTML = '<div class="video-error"><p><b>El video no cargó.</b></p><p>Revisa tu internet y <a href="">vuelve a cargar la página</a>.</p></div>';
+      caja.querySelector('a').href = location.pathname + '#video';
+      caja.querySelector('a').addEventListener('click', ev => { ev.preventDefault(); location.reload(); });
+    });
+    v.src = celular ? marco.dataset.celular : marco.getAttribute('href');
+    caja.append(v); marco.replaceWith(caja);
+    v.focus({ preventScroll: true });
+    v.play().catch(() => {}); // si el navegador no lo deja empezar solo, quedan los controles
+  });
+})();
+// La versión y el tamaño salen de version.json, lo mismo que lee la app: así nunca se quedan viejos
+fetch('version.json').then(r => r.ok ? r.json() : null).then(j => {
+  const w = j && j.windows; if (!w || !w.version) return;
+  const e = document.getElementById('version');
+  e.textContent = 'Versión ' + w.version + (w.bytes ? ' · ' + Math.round(w.bytes / 1048576) + ' MB' : '');
+  e.hidden = false;
+}).catch(() => {});
+</script>
 </body>
 </html>

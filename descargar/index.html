@@ -32,14 +32,16 @@ small{color:var(--texto);opacity:.8}
   <p id="celular" hidden><b>Estás en un celular.</b> Este instalador es para computadoras con Windows 10 u 11; la app para Android viene muy pronto. Mientras, descárgalo en tu computadora y abre ahí la liga de tu correo.</p>
   <p>Si no empieza sola, da clic aquí:</p>
   <a class="btn" id="exe" href="https://github.com/Frogex0806/phone-evolution-sitio/releases/latest/download/PhoneEvolution-Windows.exe">Descargar Phone Evolution para Windows</a>
+  <small id="version" hidden></small>
   <p><b>Para instalar:</b></p>
   <ol>
     <li>Abre el archivo que se descargó (PhoneEvolution-Windows.exe).</li>
     <li>Si Windows muestra «Windows protegió su PC», da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Sale porque la app es nueva; estamos terminando su firma digital.</li>
     <li>Al abrir la app, elige «Tengo un código o QR» y pega la liga de bienvenida que te llegó por correo. Si en tu bienvenida tocaste «Descargar Phone Evolution», la app ya trae tu liga y te pregunta si quieres entrar.</li>
   </ol>
-  <p>¿No te llegó la bienvenida? Pídela a quien administra Phone Evolution en tu empresa, o elige «Escribir los datos a mano» con los datos de tu extensión y el código de licencia de tu empresa.</p>
-  <small>Para Windows 10 y 11. <a href="../">Regresar a Phone Evolution</a></small>
+  <p><b>¿Ya la tenías?</b> Instálala encima: tus datos se quedan. Desde la versión 0.18, la app te avisa cuando hay una nueva y se actualiza con un botón.</p>
+  <p>¿No te llegó la bienvenida? Pídela a quien administra Phone Evolution en tu empresa, o elige «Escribir los datos a mano» con los datos de tu extensión y, si ya lo tienes, el código de licencia de tu empresa.</p>
+  <small>Para Windows 10 y 11. <a href="../#video">Ver el video</a> · <a href="../">Regresar a Phone Evolution</a></small>
 </main>
 <script>
 // En la computadora la descarga empieza sola; en el celular no, porque el instalador es para Windows
@@ -49,6 +51,13 @@ if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
 } else {
   setTimeout(() => { location.href = document.getElementById('exe').href; }, 1000);
 }
+// La versión y el tamaño salen de version.json, lo mismo que lee la app
+fetch('../version.json').then(r => r.ok ? r.json() : null).then(j => {
+  const w = j && j.windows; if (!w || !w.version) return;
+  const e = document.getElementById('version');
+  e.textContent = 'Versión ' + w.version + (w.bytes ? ' · ' + Math.round(w.bytes / 1048576) + ' MB' : '');
+  e.hidden = false;
+}).catch(() => {});
 </script>
 </body>
 </html>
